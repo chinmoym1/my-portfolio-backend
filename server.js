@@ -1,39 +1,3 @@
-// const express = require("express");
-// const mongoose = require("mongoose");
-// const cors = require("cors");
-
-// require("dotenv").config();
-
-// const app = express();
-// app.use(cors());
-// app.use(express.json());
-
-// const PORT = process.env.PORT || 5000;
-
-// // Routes
-// const aboutRoute = require("./routes/about");
-// const projectsRoute = require("./routes/projects");
-// const contactRoute = require("./routes/contact");
-
-// app.use("/api/about", aboutRoute);
-// app.use("/api/projects", projectsRoute);
-// app.use("/api/contact", contactRoute);
-
-// // Connect to MongoDB
-// mongoose
-//   .connect(process.env.MONGO_URI)
-// //   , {
-// //     useNewUrlParser: true,
-// //     useUnifiedTopology: true,
-// //   })
-//   .then(() => {
-//     app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
-//   })
-//   .catch((err) => console.log(err));
-
-
-
-// server.js
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
@@ -98,6 +62,7 @@ const skillsGraphRoute = require("./routes/skillsGraph");
 const skillsRoute = require("./routes/skills");
 const educationRoute = require("./routes/education");
 const certificationsRoute = require("./routes/certifications");
+const internshipsRoute = require("./routes/internships");
 
 
 app.use("/api/about", aboutRoute);
@@ -107,6 +72,7 @@ app.use("/api/skills-graph", skillsGraphRoute);
 app.use("/api/skills", skillsRoute);
 app.use("/api/education", educationRoute);
 app.use("/api/certifications", certificationsRoute);
+app.use("/api/internships", internshipsRoute);
 
 
 app.get('/test', (req, res) => {
