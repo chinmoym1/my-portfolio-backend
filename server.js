@@ -3,6 +3,7 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 const multer = require("multer");
 const path = require("path");
+const { authenticate } = require('./middleware/auth'); // Import the auth middleware
 
 require("dotenv").config();
 
@@ -41,7 +42,7 @@ const upload = multer({ storage: storage });
 
 // API endpoint for file upload
 // This route uses multer middleware to handle a single file with the field name 'image'
-app.post("/api/upload", upload.single("image"), (req, res) => {
+app.post("/api/upload", authenticate, upload.single("image"), (req, res) => {
   if (!req.file) {
     return res.status(400).json({ error: "No file uploaded." });
   }

@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const { authenticate } = require('../middleware/auth');
 const Certification = require('../models/Certification');
 
 // GET all certifications
@@ -14,7 +15,7 @@ router.get('/', async (req, res) => {
 });
 
 // POST a new certification or multiple certifications
-router.post('/', async (req, res) => {
+router.post('/', authenticate, async (req, res) => {
     try {
         const certificationsData = req.body;
         
@@ -29,6 +30,28 @@ router.post('/', async (req, res) => {
     } catch (err) {
         console.error('Error adding certifications:', err);
         res.status(400).json({ message: 'Bad Request: ' + err.message });
+    }
+});
+
+// PUT to update an existing certification by ID (protected)
+router.put('/:id', authenticate, async (req, res) => {
+    try {
+        const updatedCertification = await Certification.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
+        if (!updatedCertification) return res.status(404).json({ message: 'Certification not found' });
+        res.json(updatedCertification);
+    } catch (err) {
+        res.status(400).json({ message: err.message });
+    }
+});
+
+// DELETE a certification by ID (protected)
+router.delete('/:id', authenticate, async (req, res) => {
+    try {
+        const deletedCertification = await Certification.findByIdAndDelete(req.params.id);
+        if (!deletedCertification) return res.status(404).json({ message: 'Certification not found' });
+        res.json({ message: 'Certification deleted successfully' });
+    } catch (err) {
+        res.status(500).json({ message: err.message });
     }
 });
 

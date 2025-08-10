@@ -1,8 +1,9 @@
 const express = require("express");
 const router = express.Router();
+const { authenticate } = require('../middleware/auth');
 const Contact = require("../models/Contact");
 
-router.post("/", async (req, res) => {
+router.post("/", authenticate, async (req, res) => {
   try {
     const contact = new Contact(req.body);
     await contact.save();
