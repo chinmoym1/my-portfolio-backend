@@ -8,7 +8,15 @@ const { authenticate } = require('./middleware/auth'); // Import the auth middle
 require("dotenv").config();
 
 const app = express();
-app.use(cors());
+// app.use(cors());
+// app.use(cors({ origin: 'https://portfoliocm.netlify.app' }));
+// Configure CORS to allow requests from your Netlify frontend URL AND your local host
+const allowedOrigins = [
+  'https://portfoliocm.netlify.app',
+  'http://localhost:3000'
+];
+app.use(cors({ origin: allowedOrigins }));
+
 app.use(express.json());
 
 
