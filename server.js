@@ -6,10 +6,9 @@ const path = require("path");
 const { authenticate } = require("./middleware/auth"); // Import the auth middleware
 
 // require("dotenv").config({path: './.env' });
-const dotenv = require("dotenv");
-const result = dotenv.config({ path: "./.env" });
-if (result.error) {
-  throw result.error;
+// Conditionally load .env for local development only
+if (process.env.NODE_ENV !== 'production') {
+  require("dotenv").config({ path: './.env' });
 }
 
 const app = express();
